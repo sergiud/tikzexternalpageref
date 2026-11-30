@@ -145,17 +145,25 @@
 %
 % \section{Motivation}
 %
-% TikZ is a library for drawing figures directly in \LaTeX\ which also allows to
-% externalize complex figures. Externalization of figures greatly reduces the
-% overall compilation time of the main document. While TikZ allows to refer to
-% labels created in externalized pictures, the support is limited. Specifically,
-% referring to page numbers using the \cs{pageref} command does not work out of
-% the box. The typeset page number is the page where the source of the picture
-% stands rather than the page where the picture lands. \cs{pageref}
-% support is, however, essential for usage of packages such as \textsf{varioref}.
+% TikZ is a library for drawing figures directly in \LaTeX\ which can also
+% externalize them. Externalization of figures reduces the compilation time of
+% later runs of the main document.
 %
-% \Cref{sec:background} provides background information why the issue arises and
-% how this package solves it.
+% While TikZ allows referring to labels created in externalized pictures, the
+% support is limited. Specifically, referring to page numbers using the
+% \cs{pageref} command does not work out of the box. The typeset page number is
+% not the page where the picture lands. Since \LaTeX\ 2025-06-01, it is the page
+% where the source of the picture stands, and before, the page where the
+% reference stands. \cs{pageref} support is, however, essential for usage of
+% packages such as \textsf{varioref}.
+%
+% \href{https://github.com/pgf-tikz/pgf/issues/371}{PGF/TikZ issue~\#371},
+% submitted in November~2015, describes the problem and remains open more than
+% a decade later. This library patches PGF/TikZ to add the missing
+% \cs{pageref} support.
+%
+% \Cref{sec:background} explains why the issue arises and how this library solves
+% it.
 %
 % Only page references are affected. Labels in externalized pictures already
 % refer to the correct figure, section or equation numbers without the

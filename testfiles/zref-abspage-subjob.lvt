@@ -1,0 +1,37 @@
+% SPDX-FileCopyrightText: 2026 Sergiu Deitsch
+% SPDX-License-Identifier: LPPL-1.3c+
+
+\input{regression-test}
+
+\documentclass{article}
+\usepackage{tikz}
+\usepackage{zref-user}
+\usetikzlibrary{external}
+\usetikzlibrary{pageref}
+
+\input{tikzexternalpageref-test}
+
+% Only the externalization of the picture counts absolute pages. Its labels
+% carry an absolute page that the main document cannot replace.
+\tikzifexternalizing{\usepackage{zref-abspage}}{}
+
+\begin{document}
+Text.
+
+% The figure body is read on page 1, but the float lands on page 2.
+\begin{figure}[p]
+  \tikz \node {\zlabel{fig:zinside}A};
+\end{figure}
+
+\clearpage
+
+\START
+\typeexternalized{0}{Picture}
+\makeatletter
+\TYPE{Inside: page \zref@extractdefault{fig:zinside}{page}{undefined}}
+% The main document does not know the property abspage, so print the stored
+% properties. The library keeps the absolute page of the picture.
+\TYPE{Inside: properties \detokenize\expandafter\expandafter\expandafter{%
+  \csname Z@R@fig:zinside\endcsname}}
+\makeatother
+\END

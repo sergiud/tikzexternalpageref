@@ -1,0 +1,22 @@
+% SPDX-FileCopyrightText: 2026 Sergiu Deitsch
+% SPDX-License-Identifier: LPPL-1.3c+
+
+\input{regression-test}
+
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{external}
+\usetikzlibrary{pageref}
+
+\input{tikzexternalpageref-test}
+
+% \nofiles leaves the .aux file closed. TeX prints a write to a closed file in
+% the log, so the log shows anything the library writes.
+\nofiles
+% The library adds its code to this hook only at the start of the document, so
+% this code runs before it and the code of the next hook after it.
+\AddToHook{begindocument}{\START}
+\AddToHook{begindocument/end}{\END}
+
+\begin{document}
+\end{document}

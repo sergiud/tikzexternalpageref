@@ -6,7 +6,7 @@
 \documentclass{article}
 \usepackage{etoolbox}
 \usepackage{tikz}
-% The library checks for Perl at the end of the preamble.
+% The library checks for the external library at the end of the preamble.
 \AtEndPreamble{\START}
 % Without the external library there is nothing to patch.
 \usetikzlibrary{pageref}

@@ -19,7 +19,10 @@ checkruns = 3
 uploadconfig = {
     pkg = 'tikzexternalpageref',
     summary = 'Page references in externalized TikZ pictures',
-    description = 'The pageref TikZ library corrects the page numbers of labels in externalized TikZ pictures, so that \\pageref and the page references of varioref, cleveref and zref point to the page the picture lands on',
+    description = 'The pageref TikZ library corrects the page numbers of '
+        .. 'labels in externalized TikZ pictures, so that \\pageref and the '
+        .. 'page references of varioref, cleveref and zref point to the page '
+        .. 'the picture lands on',
     author = 'Sergiu Deitsch',
     email = 'sergiu.deitsch@gmail.com',
     ctanPath = '/graphics/pgf/contrib/tikzexternalpageref',

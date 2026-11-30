@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2020, 2026 Sergiu Deitsch
 SPDX-License-Identifier: LPPL-1.3c+
 -->
 
-# TikZ `externalpageref` library
+# TikZ `pageref` library
 
 This repository provides a TikZ library that adds support for `\pageref` in
 externalized TikZ figures.
@@ -16,16 +16,16 @@ overall compilation time of the main document.
 
 While TikZ allows to refer to labels created in externalized pictures, the label
 support is limited. Specifically, referring to page numbers using the `\pageref`
-command does not work out of the box. The typeset page number points
-unconditionally to the first page in the document, because `\thepage` is not
-correctly expanded. `\pageref` support is, however, essential for usage of
-packages such as `varioref`.
+command does not work out of the box. The typeset page number is the page
+where the source of the picture stands rather than the page where the picture
+lands. `\pageref` support is, however, essential for usage of packages such
+as `varioref`.
 
 This library defers the labels of externalized pictures until the page is
 shipped out and replaces only their page numbers, so that they refer to the
 page the picture lands on. Everything else about the labels stays as TikZ
-writes it. It runs
-entirely in TeX and needs neither external programs nor `-shell-escape`.
+writes it. It runs entirely in TeX and needs neither external programs nor
+`-shell-escape`.
 
 ## Getting Started
 

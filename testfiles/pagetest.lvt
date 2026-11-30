@@ -17,17 +17,7 @@
 \usetikzlibrary{external}
 \usetikzlibrary{pageref}
 
-% l3build keeps the test source as .lvt, which the subjob that externalizes a
-% picture must input explicitly.
-\tikzset{
-  external/system call={%
-    pdflatex \tikzexternalcheckshellescape -halt-on-error
-    -interaction=batchmode -jobname "\image"
-    "\string\def\string\tikzexternalrealjob{\jobname}%
-    \string\input{\jobname.lvt}"%
-  },
-}
-\tikzexternalize
+\input{tikzexternalpageref-test}
 
 \makeatletter
 % Newer kernels add further fields to labels, so select the page field
@@ -69,9 +59,10 @@ Text.
   \label{fig:outside}
 \end{figure}
 
-% Externalized by system calls, the pictures pgfplots typesets for references
-% come out empty, since their first run precedes the labels. They hold no
-% labels, so they are typeset inline.
+% The subjobs of the pictures pgfplots typesets for references end at \END
+% of the test without shipping out their picture, which leaves an empty file
+% that TikZ then considers up to date. These pictures hold no labels, so they
+% are typeset inline.
 \tikzexternaldisable
 \pgfplotslegendfromname{my legend}
 
@@ -103,4 +94,7 @@ See \ref{pgfplots:foo} and \vref{fig:foo}.
 \TYPE{Subcaption label on page \getpagerefnumber{sub@fig:foo}}
 \typepagefield{Subfigure float cleveref page}{fig:outside}
 \typepagefield{Subfigure cleveref page}{fig:foo}
+% The library replaces only the page and keeps the remaining fields.
+\TYPE{Subfigure label text \getrefnumber{fig:foo}}
+\TYPE{Subfigure label anchor \getrefbykeydefault{fig:foo}{anchor}{undefined}}
 \END

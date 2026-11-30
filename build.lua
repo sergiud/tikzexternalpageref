@@ -5,9 +5,9 @@ module = 'tikzexternalpageref'
 
 installfiles = {'*.code.tex'}
 
--- TikZ externalizes every picture in a separate pdflatex run started through
--- \write18.
-checkengines = {'pdftex'}
+-- TikZ externalizes every picture in a separate run of the engine started
+-- through \write18.
+checkengines = {'pdftex', 'luatex', 'xetex'}
 checkopts = '-interaction=nonstopmode -shell-escape'
 -- The first run externalizes the pictures and defers their labels to the .aux
 -- file. The second run reads the labels. The third run confirms that the

@@ -8,17 +8,7 @@
 \usetikzlibrary{external}
 \usetikzlibrary{pageref}
 
-% l3build keeps the test source as .lvt, which the subjob that externalizes a
-% picture must input explicitly.
-\tikzset{
-  external/system call={%
-    pdflatex \tikzexternalcheckshellescape -halt-on-error
-    -interaction=batchmode -jobname "\image"
-    "\string\def\string\tikzexternalrealjob{\jobname}%
-    \string\input{\jobname.lvt}"%
-  },
-}
-\tikzexternalize
+\input{tikzexternalpageref-test}
 
 \begin{document}
 \START

@@ -1,0 +1,24 @@
+% SPDX-FileCopyrightText: 2026 Sergiu Deitsch
+% SPDX-License-Identifier: LPPL-1.3c+
+%
+% Externalizes the pictures of a test with the engine that runs the test.
+% l3build keeps the test source as .lvt, which each subjob must input
+% explicitly.
+\ifdefined\directlua
+  \def\testengine{lualatex}
+\else
+  \ifdefined\XeTeXversion
+    \def\testengine{xelatex}
+  \else
+    \def\testengine{pdflatex}
+  \fi
+\fi
+\tikzset{
+  external/system call={%
+    \testengine\space\tikzexternalcheckshellescape -halt-on-error
+    -interaction=batchmode -jobname "\image"
+    "\string\def\string\tikzexternalrealjob{\jobname}%
+    \string\input{\jobname.lvt}"%
+  },
+}
+\tikzexternalize

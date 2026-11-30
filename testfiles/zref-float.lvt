@@ -9,17 +9,7 @@
 \usetikzlibrary{external}
 \usetikzlibrary{pageref}
 
-% l3build keeps the test source as .lvt, which the subjob that externalizes a
-% picture must input explicitly.
-\tikzset{
-  external/system call={%
-    pdflatex \tikzexternalcheckshellescape -halt-on-error
-    -interaction=batchmode -jobname "\image"
-    "\string\def\string\tikzexternalrealjob{\jobname}%
-    \string\input{\jobname.lvt}"%
-  },
-}
-\tikzexternalize
+\input{tikzexternalpageref-test}
 
 \begin{document}
 Text.
@@ -43,5 +33,7 @@ Text.
 \makeatletter
 \TYPE{Outside: page \zref@extractdefault{fig:zoutside}{page}{undefined}, absolute page \zref@extractdefault{fig:zoutside}{abspage}{undefined}, page counter \zref@extractdefault{fig:zoutside}{zc@pgval}{undefined}}
 \TYPE{Inside: page \zref@extractdefault{fig:zinside}{page}{undefined}, absolute page \zref@extractdefault{fig:zinside}{abspage}{undefined}, page counter \zref@extractdefault{fig:zinside}{zc@pgval}{undefined}}
+% The library replaces only the page properties and keeps the others.
+\TYPE{Inside: default \zref@extractdefault{fig:zinside}{default}{undefined}}
 \makeatother
 \END

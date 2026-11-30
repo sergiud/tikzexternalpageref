@@ -4,6 +4,8 @@
 module = 'tikzexternalpageref'
 
 installfiles = {'*.code.tex'}
+-- Of the text files, only the README goes into the CTAN package.
+textfiles = {'README.md'}
 
 -- TikZ externalizes every picture in a separate run of the engine started
 -- through \write18.

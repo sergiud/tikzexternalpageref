@@ -40,6 +40,25 @@
 \makeatletter
 \g@addto@macro\IndexParms{\footnotesize}
 \g@addto@macro\GlossaryParms{\footnotesize}
+% l3doc joins the parts of the names in the index by \_, after which a name may
+% break. Lines that end inside a name cannot stretch, so the right margin of the
+% index stretches instead. It keeps the 15pt the page numbers protrude into.
+\g@addto@macro\IndexParms{%
+  \def\_{\textunderscore\allowbreak}%
+  \rightskip 15pt plus 1fil
+}
+% Names of LaTeX2e internals in the index may break after @. \verb selects
+% its font after making @ an ordinary character, so the font can make @ active.
+\newcommand*\IndexBreakAfterAt{%
+  \catcode`\@=\active
+  \begingroup
+    \lccode`\~=`\@
+  \lowercase{\endgroup\def~}{\char`\@\allowbreak}%
+}
+\g@addto@macro\IndexParms{%
+  \let\IndexVerbatimFont\verbatim@font
+  \def\verbatim@font{\IndexVerbatimFont\IndexBreakAfterAt}%
+}
 \makeatother
 
 \makeatletter

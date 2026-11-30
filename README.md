@@ -35,9 +35,11 @@ Usage is straightforward: simply load the library in your preamble:
 \usetikzlibrary{pageref}
 ```
 
-The library works together with the TikZ `external` library. It does not
-require `-shell-escape` itself, but TikZ needs it to externalize pictures in its
-default mode, unlike in the mode `list and make`.
+The library requires LaTeX and the TikZ `external` library, and works with
+pdfTeX, LuaTeX and XeTeX. Plain TeX and ConTeXt have no LaTeX labels to
+correct, and TikZ copies the labels of externalized pictures only under LaTeX.
+The library does not require `-shell-escape` itself, but TikZ needs it to
+externalize pictures in its default mode, unlike in the mode `list and make`.
 
 ## Building
 

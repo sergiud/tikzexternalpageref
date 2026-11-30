@@ -25,13 +25,7 @@ Text.
 \clearpage
 
 \START
-% A failed externalization typesets the picture inline, which yields the
-% correct page without exercising the library.
-\IfFileExists{\jobname-figure0.pdf}{%
-  \TYPE{Picture externalized}%
-}{%
-  \TYPE{Picture not externalized}%
-}
+\typeexternalized{0}{Picture}
 \TYPE{Label outside the picture on page \getpagerefnumber{fig:outside}}
 \TYPE{Label inside the picture on page \getpagerefnumber{fig:inside}}
 % The library replaces only the page and keeps the remaining fields.

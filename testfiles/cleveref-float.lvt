@@ -12,18 +12,6 @@
 \input{tikzexternalpageref-test}
 
 \newcommand\zlabel[1]{}
-\makeatletter
-% Newer kernels add further fields to labels, so select the page field
-% alone.
-\def\pagefield@second#1#2#3\@nil{#2}
-\newcommand\typepagefield[2]{%
-  \@ifundefined{r@#2@cref}{\def\pagefield{undefined}}{%
-    \edef\pagefield{%
-      \expandafter\expandafter\expandafter\pagefield@second
-      \csname r@#2@cref\endcsname\@nil}}%
-  \TYPE{#1: \detokenize\expandafter{\pagefield}}}
-\makeatother
-
 \begin{document}
 Text.
 
@@ -36,13 +24,7 @@ Text.
 \clearpage
 
 \START
-% A failed externalization typesets the picture inline, which yields the
-% correct page without exercising the library.
-\IfFileExists{\jobname-figure0.pdf}{%
-  \TYPE{Picture externalized}%
-}{%
-  \TYPE{Picture not externalized}%
-}
+\typeexternalized{0}{Picture}
 % The page field of cleveref also carries the page counter, which must match
 % the page the float is shipped out on.
 \typepagefield{Outside}{fig:outside}

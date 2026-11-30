@@ -23,13 +23,7 @@ Text.
 \clearpage
 
 \START
-% A failed externalization typesets the picture inline, which yields the
-% correct page without exercising the library.
-\IfFileExists{\jobname-figure0.pdf}{%
-  \TYPE{Picture externalized}%
-}{%
-  \TYPE{Picture not externalized}%
-}
+\typeexternalized{0}{Picture}
 \makeatletter
 \TYPE{Outside: page \zref@extractdefault{fig:zoutside}{page}{undefined}, absolute page \zref@extractdefault{fig:zoutside}{abspage}{undefined}, page counter \zref@extractdefault{fig:zoutside}{zc@pgval}{undefined}}
 \TYPE{Inside: page \zref@extractdefault{fig:zinside}{page}{undefined}, absolute page \zref@extractdefault{fig:zinside}{abspage}{undefined}, page counter \zref@extractdefault{fig:zinside}{zc@pgval}{undefined}}

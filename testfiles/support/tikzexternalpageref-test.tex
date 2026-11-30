@@ -22,3 +22,24 @@
   },
 }
 \tikzexternalize
+
+\makeatletter
+% A failed externalization typesets a picture inline, which yields the correct
+% page without exercising the library. #1 is the figure number of the picture
+% and #2 its subject in the log.
+\newcommand\typeexternalized[2]{%
+  \IfFileExists{\jobname-figure#1.pdf}{%
+    \TYPE{#2 externalized}%
+  }{%
+    \TYPE{#2 not externalized}%
+  }}
+% Newer kernels add further fields to labels, so select the page field alone.
+\def\pagefield@second#1#2#3\@nil{#2}
+% Prints the page field of the cleveref label #2 after the subject #1.
+\newcommand\typepagefield[2]{%
+  \@ifundefined{r@#2@cref}{\def\pagefield{undefined}}{%
+    \edef\pagefield{%
+      \expandafter\expandafter\expandafter\pagefield@second
+      \csname r@#2@cref\endcsname\@nil}}%
+  \TYPE{#1: \detokenize\expandafter{\pagefield}}}
+\makeatother

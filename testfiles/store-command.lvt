@@ -1,0 +1,31 @@
+% SPDX-FileCopyrightText: 2026 Sergiu Deitsch
+% SPDX-License-Identifier: LPPL-1.3c+
+
+\input{regression-test}
+
+\documentclass{article}
+\usepackage{tikz}
+
+\usetikzlibrary{external}
+\usetikzlibrary{pageref}
+
+\input{tikzexternalpageref-test}
+
+% Expands to the stored value, or to undefined before TikZ stores it.
+\newcommand\stored{\ifdefined\Stored\Stored\else undefined\fi}
+
+\begin{document}
+% TikZ runs the stored command when it includes the picture. The library
+% leaves the command to TikZ, so the command does not reach the .aux file,
+% which would run it from the start of the document.
+\edef\storedbefore{\stored}
+% TikZ writes the command with expansion.
+\tikz \node {\pgfexternalstorecommand{\noexpand\gdef\noexpand\Stored{stored}}A};
+
+\clearpage
+
+\START
+\typeexternalized{0}{Picture}
+\TYPE{Before the picture: \storedbefore}
+\TYPE{After the picture: \stored}
+\END

@@ -87,7 +87,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{165}
+% \CheckSum{159}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -407,17 +407,15 @@
   }
 %    \end{macrocode}
 % \end{macro}
-% \begin{macro}{\@@_if_label_line:TF}
-% Whether the first token of a \texttt{.dpth} line starts a label.
+% \begin{macro}{\@@_if_label_line:n}
+% Whether a \texttt{.dpth} line starts a label.
 %    \begin{macrocode}
-\prg_new_conditional:Npnn \@@_if_label_line: { TF }
+\prg_new_conditional:Npnn \@@_if_label_line:n #1 { TF }
   {
-    \exp_after:wN \token_if_eq_meaning:NNTF
-      \pgf@first \newlabel
+    \tl_if_head_eq_meaning:nNTF {#1} \newlabel
       { \prg_return_true: }
       {
-        \exp_after:wN \token_if_eq_meaning:NNTF
-          \pgf@first \zref@newlabel
+        \tl_if_head_eq_meaning:nNTF {#1} \zref@newlabel
           { \prg_return_true: }
           { \prg_return_false: }
       }
@@ -436,9 +434,7 @@
     \cs_set_protected:Npn \pgfincludeexternalgraphics@read@dpth@line
         ##1 \pgfincludeexternalgraphics@read@dpth@line@EOI
       {
-        \pgfincludeexternalgraphics@read@dpth@line@getfirst
-          ##1 \pgfincludeexternalgraphics@read@dpth@line@EOI
-        \@@_if_label_line:TF
+        \@@_if_label_line:nTF {##1}
           {
             \legacy_if:nT { @filesw }
               { \@@_defer_label:n {##1} }

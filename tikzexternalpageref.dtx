@@ -34,6 +34,14 @@
 \usepackage{microtype}
 \usepackage[capitalise]{cleveref}
 
+% Older l3doc, such as the one of TeX Live 2022, lacks the option no-user-doc of
+% macro environments. Its manual then refers to user documentation that does not
+% exist, which leaves only a warning.
+\ExplSyntaxOn
+\keys_if_exist:nnF { l3doc / macro } { no-user-doc }
+  { \keys_define:nn { l3doc / macro } { no-user-doc .code:n = { } } }
+\ExplSyntaxOff
+
 \setcounter{IndexColumns}{2}
 % The names of expl3 functions and variables do not break across lines. A
 % smaller font fits them into the columns of the index and the change history.

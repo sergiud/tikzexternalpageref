@@ -15,6 +15,9 @@
 % carry an absolute page that the main document cannot replace.
 \tikzifexternalizing{\usepackage{zref-abspage}}{}
 
+% Reads the .dpth file of the picture.
+\newread\dpthfile
+
 \begin{document}
 Text.
 
@@ -29,9 +32,33 @@ Text.
 \typeexternalized{0}{Picture}
 \makeatletter
 \TYPE{Inside: page \zref@extractdefault{fig:zinside}{page}{undefined}}
-% The main document does not know the property abspage, so print the stored
-% properties. The library keeps the absolute page of the picture.
-\TYPE{Inside: properties \detokenize\expandafter\expandafter\expandafter{%
-  \csname Z@R@fig:zinside\endcsname}}
+% The library keeps the absolute page that the picture recorded. Its value
+% depends on the version of zref, which may leave it unexpanded, so compare
+% the label with the .dpth file of the picture. The externalization of the
+% picture runs this code as well and finds no such file.
+\openin\dpthfile=\jobname-figure0.dpth\relax
+\ifeof\dpthfile
+  \def\recordedprops{}
+\else
+  \read\dpthfile to\dpthline
+  \begingroup
+    \def\zref@newlabel#1#2{\gdef\recordedprops{#2}}
+    \dpthline
+  \endgroup
+  \closein\dpthfile
+\fi
+% Expands to the detokenized value of abspage in the properties before \@nil.
+\def\abspage@of#1\abspage#2#3\@nil{\detokenize{#2}}
+\edef\recordedabspage{%
+  \expandafter\abspage@of\recordedprops\abspage{none}\@nil}
+\edef\labelabspage{%
+  \expandafter\expandafter\expandafter\abspage@of
+  \csname Z@R@fig:zinside\endcsname\abspage{none}\@nil}
+\edef\none{\detokenize{none}}
+\TYPE{Picture: absolute page
+  \ifx\recordedabspage\none missing\else recorded\fi}
+\TYPE{Inside: absolute page
+  \ifx\labelabspage\recordedabspage as recorded\else
+    \labelabspage\space instead of \recordedabspage\fi}
 \makeatother
 \END
